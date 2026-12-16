@@ -1,44 +1,57 @@
-CREATE DATABASE ArticleManager CHARACTER SET utf8mb4;
+CREATE DATABASE IF NOT EXISTS ArticleManager CHARACTER SET utf8mb4;
 USE ArticleManager;
 
-CREATE TABLE categories(
+CREATE TABLE IF NOT EXISTS categories (
     id INT AUTO_INCREMENT PRIMARY KEY ,
     nom VARCHAR(100) NOT NULL,
-    description VARCHAR(400) NOT NULL ,
+    descriptions VARCHAR(400) NOT NULL
 );
 
-CREATE TABLE articles (
+CREATE TABLE IF NOT EXISTS articles (
     id INT AUTO_INCREMENT PRIMARY KEY ,
     reference_unique VARCHAR(50) NOT NULL,
     nom VARCHAR(100) NOT NULL,
-    description VARCHAR(400) NOT NULL,
+    descriptions VARCHAR(400) NOT NULL,
     prix_unit DECIMAL(10,2) NOT NULL,
+    quantite INT NOT NULL,
     date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     categorie_id INT NOT NULL,
     FOREIGN KEY (categorie_id) REFERENCES categories(id)
 );
 
-INSERT INTO categorie (nom , description) 
+INSERT IGNORE INTO categories (nom , descriptions) 
 Value ('Smartphones et tablettes','Téléphones mobiles, tablettes tactiles et leurs protections.'),
       ('Ordinateurs','Ordinateurs portables, de bureau et périphériques de stockage.'),
       ('Audio','Casques, écouteurs et enceintes.'),
       ('Accessoires','Chargeurs, câbles, batteries externes et supports.'),
       ('Maison connectée','Caméras, ampoules et prises intelligentes.');
 
-INSERT INTO articles (reference_unique ,nom , description ,prix_unit , quantite, date_creation, categorie_id) VALUE 
-('SMA-0001', 'Smartphone 6.7″ 128 Go', 'Écran AMOLED 120 Hz double capteur photo 5G.',3490.00 , 34 , CURRENT_TIMESTAMP , 'Smartphones et tablettes')
-('SMA-0002', 'Tablette 10.5″ 64 Go', 'Écran Full HD Wi-Fi batterie 8 000 mAh.', 1990.00 , 18 , CURRENT_TIMESTAMP , 'Smartphones et tablettes')
-('SMA-0003', 'Coque de protection 6.7″' , 'Coque antichoc en silicone bords surélevés.', 89.00 , 150 , CURRENT_TIMESTAMP , 'Smartphones et tablettes')
-('ORD-0001', 'Ordinateur portable 15.6″', 'Processeur 8 cœurs 16 Go de RAM SSD 512 Go.',6490.00, 12 ,CURRENT_TIMESTAMP	,'Ordinateurs')
-('ORD-0002', 'Souris sans fil ergonomique', 'Capteur optique 1600 dpi, connexion 2,4 GHz.',149.00,85,CURRENT_TIMESTAMP,'Ordinateurs')
-('ORD-0003', 'Disque SSD externe 1 To'	,'Port USB-C, vitesse de lecture jusqu’à 1 000 Mo/s.'	,1090.00,'Stock bas 7',CURRENT_TIMESTAMP	,'Ordinateurs')
-('AUD-0001', 'Casque Bluetooth à réduction de bruit' , 'Autonomie 30 h, micro intégré, pliable.',890.00,26,CURRENT_TIMESTAMP	'Audio')
-('AUD-0002', 'Écouteurs sans fil' ,	'Boîtier de charge, résistance à l’eau IPX4.',450.00 ,'Rupture 0',CURRENT_TIMESTAMP	'Audio')
-('AUD-0003', 'Enceinte portable étanche', 'Son 360°, autonomie 12 h, IP67.',560.00 ,41,CURRENT_TIMESTAMP	'Audio')
-('ACC-0001', 'Chargeur rapide USB-C 65 W', 'Deux ports, compatible ordinateurs et téléphones.',	249.00,	120,CURRENT_TIMESTAMP	,'Accessoires')
-('ACC-0002', 'Batterie externe 20 000 mAh', 'Deux sorties USB, charge rapide 22,5 W.',	329.00,	'Stock bas 9',CURRENT_TIMESTAMP	,'Accessoires')
-('ACC-0003', 'Câble USB-C vers USB-C 2 m', 'Tressé, charge jusqu’à 100 W.',	79.00,	200,CURRENT_TIMESTAMP	,'Accessoires')
-('MAI-0001', 'Caméra de surveillance Wi-Fi', 'Full HD, vision nocturne, détection de mouvement.',	420.00,	22,CURRENT_TIMESTAMP,'Maison connectée')
-('MAI-0002', 'Ampoule connectée RVB', 'E27, 9 W, pilotable depuis l’application.',	129.00,	64,CURRENT_TIMESTAMP,'Maison connectée' )  
+INSERT IGNORE INTO articles (reference_unique ,nom , descriptions ,prix_unit , quantite, categorie_id) VALUE 
+('SMA_0001', 'Smartphone 6.7','Écran AMOLED 120 Hz double capteur photo 5G.',3490.00 , 34, 12),
+('SMA_0002', 'Tablette 10.5','Écran Full HD Wi-Fi batterie 8 000 mAh.', 1990.00 , 18, 13),
+('SMA_0003', 'Coque de protection','Coque antichoc en silicone bords surélevés.', 89.00 , 150, 14),
+('ORD_0001', 'Ordinateur portable','Processeur 8 cœurs 16 Go de RAM SSD 512 Go.',6490.00, 12 , 12),
+('ORD_0002', 'Souris sans fil','Capteur optique 1600 dpi, connexion 2,4 GHz.',149.00, 85 , 12),
+('ORD_0003', 'Disque SSD ','Port USB-C, vitesse de lecture jusqu à 1 000 Mo/s.'	,1090.00, 7 , 12),
+('AUD_0001', 'Casque Bluetooth','Autonomie 30 h, micro intégré, pliable.',890.00, 26 , 13),
+('AUD_0002', 'Écouteurs sans fil' ,'Boîtier de charge, résistance à l eau IPX4.',450.00 ,0 , 13),
+('AUD_0003', 'Enceinte portable','Son 360°, autonomie 12 h, IP67.',560.00 ,41 , 13),
+('ACC_0001', 'Chargeur rapide','Deux ports, compatible ordinateurs et téléphones.',	249.00,	120 , 13),
+('ACC_0002', 'Batterie externe','Deux sorties USB, charge rapide 22,5 W.',	329.00, 0 , 13),
+('ACC_0003', 'Câble USB-C vers','Tressé, charge jusqu à 100 W.',79.00,200 ,13),
+('MAI_0001', 'Caméra de surveillance','Full HD, vision nocturne, détection de mouvement.',420.00, 22 , 14),
+('MAI_0002', 'Ampoule connectée RVB','E27, 9 W, pilotable depuis l application.',129.00,64 ,14),
+('SMA_0004', 'Stylet tactile ','Pointe fine, charge USB-C, rejet de la paume.', 199.00 ,48 ,14),
+('ORD_0004', 'Clavier mécanique','Disposition AZERTY, rétroéclairé, batterie 40 h.', 590.00 , 29 , 12),
+('ORD_0005', 'Écran 27 Full HD','Dalle IPS 75 Hz, entrées HDMI et DisplayPort.'	, 1790.00 ,5 ,12),
+('AUD_0004', 'Barre de son 2.1'	,'Caisson de basses sans fil, Bluetooth et HDMI ARC.', 1290.00,14 , 13),    
+('ACC_0004', 'Support d ordinateur','Aluminium réglable en hauteur, pliable.',219.00 ,37,14),
+('MAI_0003', 'Prise connectée Wi-Fi ','Mesure de consommation, programmation horaire.',99.00 ,88 ,13)
+
+INSERT INTO categories(nom , descriptions) Value
+    ('Photo et vidéo', 'Caméras d’action, appareils photo et accessoires de prise de vue.')
+
+
+
 
 
