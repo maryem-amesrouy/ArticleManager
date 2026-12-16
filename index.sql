@@ -59,6 +59,11 @@ UPDATE categories SET nom= 'Informatique' , descriptions ='Ordinateurs portables
 DELETE FROM categories WHERE id NOT IN (SELECT categorie_id from articles);
 
 
+INSERT INTO articles(reference_unique ,nom , descriptions ,prix_unit , quantite, categorie_id) VALUE
+('AUD_0005','Microphone USB ','Directivité cardioide filtre anti-pop branchement direct USB.',480.00,23, 14)
+
+
+
 
 
 
