@@ -54,6 +54,7 @@ INSERT INTO categories(nom , descriptions) Value
 SELECT * FROM categories WHERE id = 2;
 SELECT categories.* , articles.* as article FROM categories INNER JOIN articles ON categories.id = articles.categorie_id
 UPDATE categories SET nom= 'Informatique' , descriptions ='Ordinateurs portables, écrans, claviers, souris et solutions de stockage.' WHERE id = 13 ;
+DELETE FROM categories WHERE id NOT IN (SELECT categorie_id from articles);
 
 
 
