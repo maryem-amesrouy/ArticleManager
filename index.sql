@@ -63,6 +63,7 @@ INSERT INTO articles(reference_unique ,nom , descriptions ,prix_unit , quantite,
 ('AUD_0005','Microphone USB ','Directivité cardioide filtre anti-pop branchement direct USB.',480.00,23, 14)
 SELECT * FROM articles WHERE id = 42
 UPDATE articles SET prix_unit = 400.00 , quantite = 24 , categorie_id= 14 WHERE id = 46 ;
+DELETE FROM articles WHERE id = 78;
 
 
 
