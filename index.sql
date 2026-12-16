@@ -65,6 +65,12 @@ SELECT * FROM articles WHERE id = 42
 UPDATE articles SET prix_unit = 400.00 , quantite = 24 , categorie_id= 14 WHERE id = 46 ;
 DELETE FROM articles WHERE id = 78;
 
+-- REQUETES DE CONSULTATION DES DONNEES
+
+SELECT articles.* , categories.nom  FROM articles INNER JOIN categories ON articles.categorie_id  = categories.id  ;
+SELECT * FROM articles WHERE articles.categorie_id = 14;
+
+
 
 
 
