@@ -53,7 +53,7 @@ INSERT IGNORE INTO articles (reference_unique ,nom , descriptions ,prix_unit , q
 INSERT INTO categories(nom , descriptions) Value
     ('Photo et vidéo', 'Caméras d’action, appareils photo et accessoires de prise de vue.')
 
-SELECT * FROM categories WHERE id = 2;
+SELECT * FROM categories WHERE id = 12;
 SELECT categories.* , articles.* as article FROM categories INNER JOIN articles ON categories.id = articles.categorie_id
 UPDATE categories SET nom= 'Informatique' , descriptions ='Ordinateurs portables, écrans, claviers, souris et solutions de stockage.' WHERE id = 13 ;
 DELETE FROM categories WHERE id NOT IN (SELECT categorie_id from articles);
@@ -61,6 +61,8 @@ DELETE FROM categories WHERE id NOT IN (SELECT categorie_id from articles);
 
 INSERT INTO articles(reference_unique ,nom , descriptions ,prix_unit , quantite, categorie_id) VALUE
 ('AUD_0005','Microphone USB ','Directivité cardioide filtre anti-pop branchement direct USB.',480.00,23, 14)
+SELECT * FROM articles WHERE id = 42
+
 
 
 
