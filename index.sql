@@ -48,6 +48,8 @@ INSERT IGNORE INTO articles (reference_unique ,nom , descriptions ,prix_unit , q
 ('ACC_0004', 'Support d ordinateur','Aluminium réglable en hauteur, pliable.',219.00 ,37,14),
 ('MAI_0003', 'Prise connectée Wi-Fi ','Mesure de consommation, programmation horaire.',99.00 ,88 ,13)
 
+-- CRUD DE CATEGORIES
+
 INSERT INTO categories(nom , descriptions) Value
     ('Photo et vidéo', 'Caméras d’action, appareils photo et accessoires de prise de vue.')
 
@@ -55,6 +57,8 @@ SELECT * FROM categories WHERE id = 2;
 SELECT categories.* , articles.* as article FROM categories INNER JOIN articles ON categories.id = articles.categorie_id
 UPDATE categories SET nom= 'Informatique' , descriptions ='Ordinateurs portables, écrans, claviers, souris et solutions de stockage.' WHERE id = 13 ;
 DELETE FROM categories WHERE id NOT IN (SELECT categorie_id from articles);
+
+
 
 
 
