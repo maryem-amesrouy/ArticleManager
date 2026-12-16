@@ -58,7 +58,7 @@ SELECT categories.* , articles.* as article FROM categories INNER JOIN articles 
 UPDATE categories SET nom= 'Informatique' , descriptions ='Ordinateurs portables, écrans, claviers, souris et solutions de stockage.' WHERE id = 13 ;
 DELETE FROM categories WHERE id NOT IN (SELECT categorie_id from articles);
 
-
+-- CRUD D'ARTICLE 
 INSERT INTO articles(reference_unique ,nom , descriptions ,prix_unit , quantite, categorie_id) VALUE
 ('AUD_0005','Microphone USB ','Directivité cardioide filtre anti-pop branchement direct USB.',480.00,23, 14)
 SELECT * FROM articles WHERE id = 42
