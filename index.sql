@@ -78,6 +78,14 @@ SELECT * FROM articles WHERE 100 < articles.prix_unit < 500;
 -- 4
 SELECT * FROM articles WHERE articles.quantite = 0;
 
+-- 5
+SELECT * FROM articles WHERE articles.nom = "Chargeur";
+
+-- 6
+SELECT * FROM articles ORDER BY prix_unit DESC LIMIT 5
+
+
+
 
 
 
