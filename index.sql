@@ -70,6 +70,9 @@ DELETE FROM articles WHERE id = 78;
 SELECT articles.* , categories.nom  FROM articles INNER JOIN categories ON articles.categorie_id  = categories.id  ;
 SELECT * FROM articles WHERE articles.categorie_id = 14;
 
+SELECT * FROM articles WHERE 100 < articles.prix_unit < 500;
+
+
 
 
 
