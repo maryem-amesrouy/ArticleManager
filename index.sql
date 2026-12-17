@@ -93,6 +93,7 @@ SELECT categories.* , AVG(articles.prix_unit) AS moyenne FROM categories JOIN ar
 -- 9
 SELECT categories.* , AVG(articles.prix_unit*articles.quantite) AS moyenne FROM categories JOIN articles ON articles.categorie_id = categories.id   GROUP BY categories.id;
 
+-- 10
 
 
 
