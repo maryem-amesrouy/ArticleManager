@@ -79,10 +79,22 @@ SELECT * FROM articles WHERE 100 < articles.prix_unit < 500;
 SELECT * FROM articles WHERE articles.quantite = 0;
 
 -- 5
-SELECT * FROM articles WHERE articles.nom = "Chargeur";
+SELECT * FROM articles WHERE articles.nom = "Ordinateur portable";
 
 -- 6
 SELECT * FROM articles ORDER BY prix_unit DESC LIMIT 5
+
+-- 7
+SELECT categories.*,count(articles.nom) AS total FROM categories INNER JOIN articles ON articles.categorie_id = categories.id GROUP BY id ;
+
+-- 8
+SELECT categories.* , AVG(articles.prix_unit) AS moyenne FROM categories JOIN articles ON articles.categorie_id = categories.id   GROUP BY categories.id;
+
+-- 9
+SELECT categories.* , AVG(articles.prix_unit*articles.quantite) AS moyenne FROM categories JOIN articles ON articles.categorie_id = categories.id   GROUP BY categories.id;
+
+
+
 
 
 
