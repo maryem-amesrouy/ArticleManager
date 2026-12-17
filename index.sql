@@ -34,10 +34,10 @@ INSERT IGNORE INTO articles (reference_unique ,nom , descriptions ,prix_unit , q
 ('ORD_0002', 'Souris sans fil','Capteur optique 1600 dpi, connexion 2,4 GHz.',149.00, 85 , 12),
 ('ORD_0003', 'Disque SSD ','Port USB-C, vitesse de lecture jusqu à 1 000 Mo/s.'	,1090.00, 7 , 12),
 ('AUD_0001', 'Casque Bluetooth','Autonomie 30 h, micro intégré, pliable.',890.00, 26 , 13),
-('AUD_0002', 'Écouteurs sans fil' ,'Boîtier de charge, résistance à l eau IPX4.',450.00 ,0 , 13),
+('AUD_0002', 'Écouteurs sans fill' ,'Boîtier de charge, résistance à l eau IPX4.',450.00 ,0 , 13),
 ('AUD_0003', 'Enceinte portable','Son 360°, autonomie 12 h, IP67.',560.00 ,41 , 13),
 ('ACC_0001', 'Chargeur rapide','Deux ports, compatible ordinateurs et téléphones.',	249.00,	120 , 13),
-('ACC_0002', 'Batterie externe','Deux sorties USB, charge rapide 22,5 W.',	329.00, 0 , 13),
+('ACC_0002', 'Batterie externe','Deux sorties USB, charge rapide 23,5 W.',	329.00, 0 , 13),
 ('ACC_0003', 'Câble USB-C vers','Tressé, charge jusqu à 100 W.',79.00,200 ,13),
 ('MAI_0001', 'Caméra de surveillance','Full HD, vision nocturne, détection de mouvement.',420.00, 22 , 14),
 ('MAI_0002', 'Ampoule connectée RVB','E27, 9 W, pilotable depuis l application.',129.00,64 ,14),
@@ -66,11 +66,17 @@ UPDATE articles SET prix_unit = 400.00 , quantite = 24 , categorie_id= 14 WHERE 
 DELETE FROM articles WHERE id = 78;
 
 -- REQUETES DE CONSULTATION DES DONNEES
-
+-- 1
 SELECT articles.* , categories.nom  FROM articles INNER JOIN categories ON articles.categorie_id  = categories.id  ;
+
+-- 2
 SELECT * FROM articles WHERE articles.categorie_id = 14;
 
+-- 3
 SELECT * FROM articles WHERE 100 < articles.prix_unit < 500;
+
+-- 4
+SELECT * FROM articles WHERE articles.quantite = 0;
 
 
 
